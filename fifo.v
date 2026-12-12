@@ -1,4 +1,5 @@
 // Synchronous FIFO: first in, first out. 8 bits wide, 16 deep.
+`timescale 1ns/1ps
 module fifo (
     input            clk,
     input            rst,      // reset, active high
