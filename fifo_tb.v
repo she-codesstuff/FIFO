@@ -1,5 +1,12 @@
 `timescale 1ns/1ns
+
 module fifo_tb;
+
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, fifo_tb);
+    end
+
     reg        clk = 0, rst = 1, wr_en = 0, rd_en = 0;
     reg  [7:0] din = 0;
     wire [7:0] dout;
@@ -50,8 +57,7 @@ module fifo_tb;
             end
         end
     endtask
-
-    initial begin
+ initial begin 
         repeat (2) @(negedge clk);
         rst = 0;
 
